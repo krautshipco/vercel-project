@@ -1,0 +1,1 @@
+export const Server = 'https://vercel-app-84ec.onrender.com/'

@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http'
 import { catchError, Observable, throwError } from 'rxjs';
+import { Server } from 'src/app/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -9,7 +10,7 @@ export class UserService {
 
   constructor() { }
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/users';
+  private apiUrl = `${Server}/api/users`;
 
   registerUser(data: UserPayload): Observable<UserResponse> {
     return this.http.post<UserResponse>(this.apiUrl, data).pipe(
