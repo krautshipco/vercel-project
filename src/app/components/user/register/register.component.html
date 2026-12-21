@@ -1,0 +1,68 @@
+<div class="w-full max-w-md bg-white border border-slate-200 rounded-xl shadow-sm p-8">
+  <h1 class="text-xl font-semibold text-slate-900">Create Account</h1>
+  <p class="text-sm text-slate-500 mt-1 mb-6">Enter your basic details to register.</p>
+
+  <!-- @if (successMessage()) {
+    <div class="mb-4 rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800">
+      {{ successMessage() }}
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <div class="mb-4 rounded-lg bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-800">
+      {{ errorMessage() }}
+    </div>
+  } -->
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-4">
+    <!-- Name -->
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+      <input
+        type="text"
+        formControlName="name"
+        placeholder="Aarav Sharma"
+        class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-slate-900 focus:outline-none"
+      />
+      <!-- @if (registerForm.controls.name.touched && registerForm.controls.name.invalid) {
+        <p class="mt-1 text-xs text-rose-600">Name is required (at least 2 characters).</p>
+      } -->
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="aarav@example.com"
+        class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-slate-900 focus:outline-none"
+      />
+      <!-- @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+        <p class="mt-1 text-xs text-rose-600">Please enter a valid email address.</p>
+      } -->
+    </div>
+
+    <!-- Phone -->
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+      <input
+        type="tel"
+        formControlName="phone"
+        placeholder="+919876543210"
+        class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-slate-900 focus:outline-none"
+      />
+      <!-- @if (registerForm.controls.phone.touched && registerForm.controls.phone.invalid) {
+        <p class="mt-1 text-xs text-rose-600">Enter 10 digits.</p>
+      } -->
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="isSubmitting()"
+      class="w-full rounded-lg bg-slate-900 py-2.5 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50 transition cursor-pointer"
+    >
+      {{ isSubmitting() ? 'Saving...' : 'Register' }}
+    </button>
+  </form>
+</div>
